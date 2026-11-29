@@ -2,6 +2,19 @@
 
 This integration exposes the BugHunter methodology library and its existing deterministic scope validator to a custom GPT. It is intentionally read-only: it does not run recon, scans, exploit attempts, shell commands, or Burp actions.
 
+## Production API
+
+The production API base URL is:
+
+```text
+https://cyberspase-bughunter.vercel.app
+```
+
+- `GET /health` is public and returns service health only.
+- `GET /skills`, `GET /skills/{skill_id}`, and `POST /scope/check` require a bearer token.
+- The production bearer token is stored as the sensitive Vercel environment variable `BUGHUNTER_ACTION_TOKEN`. Do not commit it, paste it into source files, or place it in public documentation.
+- The API uses default-deny scope matching. A positive match is not proof of written authorization.
+
 ## Run locally
 
 Requires Python 3.9+.
@@ -33,13 +46,13 @@ For ChatGPT to call it, deploy this service to a publicly reachable HTTPS host. 
 
 ## Connect a custom GPT
 
-1. In ChatGPT, open GPT creation/editing in a workspace that supports custom GPTs and Actions.
-2. Add an Action and import `integrations/chatgpt_action/openapi.yaml`.
-3. Replace the placeholder server URL with your deployed HTTPS URL.
-4. Select API-key authentication using Bearer authorization and enter the same server token as a secret.
+1. Open GPT creation/editing in an account or workspace that supports custom GPT Actions.
+2. Add an Action and import `integrations/chatgpt_action/openapi.yaml` from this repository.
+3. Confirm the schema server is `https://cyberspase-bughunter.vercel.app`.
+4. Select API-key authentication using Bearer authorization. Enter the production bearer token from your secure credential store; never paste it into a prompt or source file.
 5. Save and test `healthCheck`, `listBugHunterSkills`, `readBugHunterSkill`, and `checkEngagementScope`.
 
-The OpenAPI file is a starting schema. The deployment URL must be real before ChatGPT can call it.
+The API is deployed independently of the ChatGPT client. A successful deployment does not automatically create or publish a custom GPT.
 
 ## Operating rules
 
