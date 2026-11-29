@@ -4,7 +4,7 @@ info:
   version: 0.1.0
   description: Read-only security methodology lookup and deterministic scope validation. No scanning or exploitation endpoints.
 servers:
-  - url: https://cyberspase-bughunter-git-feature-chatgpt-op-44d61a-binbawy-1078.vercel.app
+  - url: https://cyberspase-bughunter.vercel.app
 paths:
   /health:
     get:
