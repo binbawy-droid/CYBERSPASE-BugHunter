@@ -9,7 +9,7 @@ import os
 import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
@@ -28,7 +28,7 @@ app = FastAPI(
 )
 
 
-def require_token(authorization: str | None = Header(default=None)) -> None:
+def require_token(authorization: Optional[str] = Header(default=None)) -> None:
     if not APP_TOKEN:
         raise HTTPException(status_code=503, detail="Server token is not configured.")
     expected = f"Bearer {APP_TOKEN}"
