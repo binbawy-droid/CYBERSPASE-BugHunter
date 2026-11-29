@@ -5,6 +5,7 @@ It does not run scans, exploit targets, or execute shell commands.
 """
 from __future__ import annotations
 
+import hmac
 import os
 import re
 import sys
@@ -12,7 +13,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from fastapi import Depends, FastAPI, Header, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, constr
 
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS_DIR = ROOT / "skills"
@@ -32,7 +33,7 @@ def require_token(authorization: Optional[str] = Header(default=None)) -> None:
     if not APP_TOKEN:
         raise HTTPException(status_code=503, detail="Server token is not configured.")
     expected = f"Bearer {APP_TOKEN}"
-    if authorization is None or not __import__("hmac").compare_digest(authorization, expected):
+    if authorization is None or not hmac.compare_digest(authorization, expected):
         raise HTTPException(status_code=401, detail="Invalid or missing bearer token.")
 
 
@@ -45,10 +46,14 @@ def safe_skill_dir(skill_id: str) -> Path:
     return path
 
 
+# Bound individual strings as well as collection sizes to avoid oversized Action payloads.
+ScopeRule = constr(strip_whitespace=True, min_length=1, max_length=2048)
+
+
 class ScopeRequest(BaseModel):
-    in_scope: list[str] = Field(min_length=1, max_length=200)
-    out_of_scope: list[str] = Field(default_factory=list, max_length=200)
-    targets: list[str] = Field(min_length=1, max_length=100)
+    in_scope: list[ScopeRule] = Field(min_length=1, max_length=200)
+    out_of_scope: list[ScopeRule] = Field(default_factory=list, max_length=200)
+    targets: list[ScopeRule] = Field(min_length=1, max_length=100)
 
 
 @app.get("/health")
