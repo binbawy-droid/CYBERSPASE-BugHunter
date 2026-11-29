@@ -2,6 +2,8 @@
 
 # CYBERSPASE BugHunter
 
+> **This fork's repository:** [binbawy-droid/CYBERSPASE-BugHunter](https://github.com/binbawy-droid/CYBERSPASE-BugHunter) · **ChatGPT integration branch:** [feature/chatgpt-openai-integration](https://github.com/binbawy-droid/CYBERSPASE-BugHunter/tree/feature/chatgpt-openai-integration) · Adapted from the upstream [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter).
+>
 > An authorized security-research skill bundle adapted from Claude-BugHunter for bug hunting and external red-team work · **85 skills** · 16 slash commands · **681 disclosed-report patterns** (433 now individually cited & auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder scaffolding · Burp MCP integration · battle-tested across authorized red-team and bug-hunting engagements, plus public training platforms (DVWA, OWASP Juice Shop, Hacker101, testphp.vulnweb.com).
 
 Built by **[Sachin Sharma](https://www.linkedin.com/in/sachinsharma8080/)** — Bug Hunting & GenAI Security Research.
