@@ -4,7 +4,8 @@ info:
   version: 0.1.0
   description: Read-only security methodology lookup and deterministic scope validation. No scanning or exploitation endpoints.
 servers:
-  - url: https://cyberspase-bughunter.vercel.app
+  - url: https://cyberspase-bughunter-git-feature-chatgpt-op-44d61a-binbawy-1078.vercel.app
+    description: Feature-branch preview deployment; not production
 paths:
   /health:
     get:
@@ -58,21 +59,25 @@ paths:
                   type: array
                   minItems: 1
                   maxItems: 200
-                  items: { type: string }
+                  items: { type: string, minLength: 1, maxLength: 2048 }
                 out_of_scope:
                   type: array
                   maxItems: 200
-                  items: { type: string }
+                  items: { type: string, minLength: 1, maxLength: 2048 }
                 targets:
                   type: array
                   minItems: 1
                   maxItems: 100
-                  items: { type: string }
+                  items: { type: string, minLength: 1, maxLength: 2048 }
       responses:
         "200":
           description: Per-target scope decisions
         "400":
           description: Invalid scope definition
+        "401":
+          description: Missing or invalid bearer token
+        "503":
+          description: Server token is not configured
 components:
   securitySchemes:
     BearerAuth:
