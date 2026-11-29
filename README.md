@@ -1,8 +1,10 @@
 ![claude-bughunter banner](assets/banner-v2.svg)
 
-# claude-bughunter
+# CYBERSPASE BugHunter
 
-> A self-contained Claude skill bundle for bug hunting and external red-team work · **85 skills** · 16 slash commands · **681 disclosed-report patterns** (433 now individually cited & auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder scaffolding · Burp MCP integration · battle-tested across authorized red-team and bug-hunting engagements, plus public training platforms (DVWA, OWASP Juice Shop, Hacker101, testphp.vulnweb.com).
+> **This fork's repository:** [binbawy-droid/CYBERSPASE-BugHunter](https://github.com/binbawy-droid/CYBERSPASE-BugHunter) · **ChatGPT integration branch:** [feature/chatgpt-openai-integration](https://github.com/binbawy-droid/CYBERSPASE-BugHunter/tree/feature/chatgpt-openai-integration) · Adapted from the upstream [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter).
+>
+> An authorized security-research skill bundle adapted from Claude-BugHunter for bug hunting and external red-team work · **85 skills** · 16 slash commands · **681 disclosed-report patterns** (433 now individually cited & auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder scaffolding · Burp MCP integration · battle-tested across authorized red-team and bug-hunting engagements, plus public training platforms (DVWA, OWASP Juice Shop, Hacker101, testphp.vulnweb.com).
 
 Built by **[Sachin Sharma](https://www.linkedin.com/in/sachinsharma8080/)** — Bug Hunting & GenAI Security Research.
 
@@ -101,6 +103,18 @@ That's it. Open Claude Code and describe what you're testing in plain English �
 → Full [Installation guide](INSTALL.md) · [Usage guide](USAGE.md) · [searchable skill catalog](docs/skills.md).
 
 > The block above is an illustrative transcript. To record a real demo of your own session: `asciinema rec demo.cast` → upload to [asciinema.org](https://asciinema.org) and drop the badge here.
+
+---
+
+## ChatGPT and OpenAI integration
+
+This fork adds an authenticated **ChatGPT GPT Actions API** for methodology lookup and deterministic engagement-scope checks. It is read-only: it does not run scans, exploit targets, or execute shell commands.
+
+- [ChatGPT Actions setup guide](integrations/chatgpt_action/README.md)
+- [OpenAPI schema](integrations/chatgpt_action/openapi.yaml)
+- [Integration architecture](docs/chatgpt-integration.md)
+
+The existing Agent Skills can also be installed for **OpenAI Codex CLI** using the repository's `--agents` installer option. The autonomous engagement engine still uses its original Claude CLI dispatch; an OpenAI provider adapter is a separate future implementation.
 
 ---
 

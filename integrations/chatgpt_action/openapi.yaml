@@ -1,0 +1,81 @@
+openapi: 3.1.0
+info:
+  title: CYBERSPASE BugHunter Actions API
+  version: 0.1.0
+  description: Read-only security methodology lookup and deterministic scope validation. No scanning or exploitation endpoints.
+servers:
+  - url: https://cyberspase-bughunter.vercel.app
+paths:
+  /health:
+    get:
+      operationId: healthCheck
+      summary: Check whether the BugHunter API is online
+      responses:
+        "200":
+          description: Service status
+  /skills:
+    get:
+      operationId: listBugHunterSkills
+      summary: List available BugHunter methodology skills
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Skill identifiers
+  /skills/{skill_id}:
+    get:
+      operationId: readBugHunterSkill
+      summary: Retrieve one methodology skill
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: skill_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Skill content
+        "404":
+          description: Skill not found
+  /scope/check:
+    post:
+      operationId: checkEngagementScope
+      summary: Check targets against explicitly supplied in-scope and out-of-scope rules
+      description: Default deny; out-of-scope rules take precedence. This validates rule matching only and does not establish legal authorization.
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [in_scope, targets]
+              properties:
+                in_scope:
+                  type: array
+                  minItems: 1
+                  maxItems: 200
+                  items: { type: string }
+                out_of_scope:
+                  type: array
+                  maxItems: 200
+                  items: { type: string }
+                targets:
+                  type: array
+                  minItems: 1
+                  maxItems: 100
+                  items: { type: string }
+      responses:
+        "200":
+          description: Per-target scope decisions
+        "400":
+          description: Invalid scope definition
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: API key
