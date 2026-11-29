@@ -66,6 +66,8 @@ jobs:
           test -s "$scratch/.mock/demo-local/arsenal.md"
           test -s "$scratch/.mock/demo-local/report.md"
           python scripts/cbh.py --help
+      - name: Install ChatGPT API test dependencies
+        run: python -m pip install -r integrations/chatgpt_action/requirements.txt httpx
       - name: Discover runtime regression tests
         env:
           PYTHONPATH: ".:engine"
