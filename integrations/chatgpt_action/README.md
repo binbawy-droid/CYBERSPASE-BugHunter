@@ -1,18 +1,19 @@
 # ChatGPT Actions integration
 
-This integration exposes the BugHunter methodology library and its existing deterministic scope validator to a custom GPT. It is intentionally read-only: it does not run recon, scans, exploit attempts, shell commands, or Burp actions.
+This fork exposes a read-only API for methodology lookup and deterministic engagement-scope checks. It does not run recon, scans, exploit attempts, shell commands, or Burp actions.
 
-## Production API
+## Current preview deployment
 
-The production API base URL is:
+The feature-branch preview API is:
 
 ```text
-https://cyberspase-bughunter.vercel.app
+https://cyberspase-bughunter-git-feature-chatgpt-op-44d61a-binbawy-1078.vercel.app
 ```
 
 - `GET /health` is public and returns service health only.
-- `GET /skills`, `GET /skills/{skill_id}`, and `POST /scope/check` require a bearer token.
-- The production bearer token is stored as the sensitive Vercel environment variable `BUGHUNTER_ACTION_TOKEN`. Do not commit it, paste it into source files, or place it in public documentation.
+- `GET /skills`, `GET /skills/{skill_id}`, and `POST /scope/check` require bearer authentication.
+- The preview bearer token is stored as a sensitive Vercel environment variable named `BUGHUNTER_ACTION_TOKEN`, scoped to the feature-branch preview only.
+- No production bearer token is configured by this change. Production deployment and production secret setup remain separate release steps.
 - The API uses default-deny scope matching. A positive match is not proof of written authorization.
 
 ## Run locally
@@ -42,17 +43,15 @@ export BUGHUNTER_ACTION_TOKEN="$(python -c 'import secrets; print(secrets.token_
 uvicorn integrations.chatgpt_action.server:app --host 127.0.0.1 --port 8787
 ```
 
-For ChatGPT to call it, deploy this service to a publicly reachable HTTPS host. Do not expose the local development server directly to the internet. Set `BUGHUNTER_ACTION_TOKEN` as a deployment secret.
-
 ## Connect a custom GPT
 
 1. Open GPT creation/editing in an account or workspace that supports custom GPT Actions.
 2. Add an Action and import `integrations/chatgpt_action/openapi.yaml` from this repository.
-3. Confirm the schema server is `https://cyberspase-bughunter.vercel.app`.
-4. Select API-key authentication using Bearer authorization. Enter the production bearer token from your secure credential store; never paste it into a prompt or source file.
+3. Confirm the server URL is the feature-branch preview URL above.
+4. Select API-key authentication using Bearer authorization. Enter the preview bearer token from your secure credential store; never paste it into a prompt or source file.
 5. Save and test `healthCheck`, `listBugHunterSkills`, `readBugHunterSkill`, and `checkEngagementScope`.
 
-The API is deployed independently of the ChatGPT client. A successful deployment does not automatically create or publish a custom GPT.
+The API is deployed independently of the ChatGPT client. A successful deployment does not automatically create or publish a custom GPT. The preview API and token are for integration testing, not production use.
 
 ## Operating rules
 
