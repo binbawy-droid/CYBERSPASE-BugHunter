@@ -36,3 +36,23 @@ def test_unconfigured_token_fails_closed(monkeypatch):
     monkeypatch.setattr(server, "APP_TOKEN", "")
     response = client.get("/skills", headers={"Authorization": "Bearer anything"})
     assert response.status_code == 503
+
+
+def test_scope_check_rejects_blank_rules(monkeypatch):
+    monkeypatch.setattr(server, "APP_TOKEN", "test-token")
+    response = client.post(
+        "/scope/check",
+        headers={"Authorization": "Bearer test-token"},
+        json={"in_scope": ["   "], "targets": ["example.com"]},
+    )
+    assert response.status_code == 422
+
+
+def test_scope_check_rejects_oversized_target(monkeypatch):
+    monkeypatch.setattr(server, "APP_TOKEN", "test-token")
+    response = client.post(
+        "/scope/check",
+        headers={"Authorization": "Bearer test-token"},
+        json={"in_scope": ["example.com"], "targets": ["a" * 2049]},
+    )
+    assert response.status_code == 422
