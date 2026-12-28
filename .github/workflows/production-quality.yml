@@ -24,11 +24,11 @@ jobs:
       - name: Install package and test runner
         run: |
           python -m pip install --upgrade pip
-          pip install -e . pytest
+          pip install -e . pytest httpx2
       - name: Compile Python sources
         run: python -m compileall -q cbh tests
       - name: Run tests
-        run: python -m pytest -q
+        run: python -m pytest -q tests
       - name: Detect committed environment files
         run: |
           if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '\.env\.example$|\.env\.sample$'; then exit 1; fi
